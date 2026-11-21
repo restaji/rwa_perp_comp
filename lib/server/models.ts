@@ -32,6 +32,7 @@ export interface AssetConfig {
   txflow_symbol?: string | null;
   arcus_symbol?: string | null;
   bullet_symbol?: string | null;
+  jupiter_symbol?: string | null;
 }
 
 function cfg(
@@ -54,6 +55,7 @@ function cfg(
     txflow_symbol?: string | null;
     arcus_symbol?: string | null;
     bullet_symbol?: string | null;
+    jupiter_symbol?: string | null;
   } = {}
 ): AssetConfig {
   return {
@@ -75,6 +77,7 @@ function cfg(
     txflow_symbol: opts.txflow_symbol ?? null,
     arcus_symbol: opts.arcus_symbol ?? null,
     bullet_symbol: opts.bullet_symbol ?? null,
+    jupiter_symbol: opts.jupiter_symbol ?? null,
   };
 }
 
@@ -113,11 +116,11 @@ export const ASSETS: Record<string, AssetConfig> = {
   // Additional equities
   COIN: cfg("COIN/USD", "COIN", "stock", "COIN", 109, null, "COINUSD", "COIN_24_5-USD", 30000025, null, "COIN_USDT_Perp", { ondo_symbol: "COIN-USD.P", txflow_symbol: "COIN-USDC", arcus_symbol: "COIN-USD" }),
   HOOD: cfg("HOOD/USD", "HOOD", "stock", "HOOD", 108, "HOODUSDT", "HOODUSD", "HOOD_24_5-USD", 30000027, null, "HOOD_USDT_Perp", { ondo_symbol: "HOOD-USD.P", pacifica_symbol: "HOOD", risex_market_id: 34, txflow_symbol: "HOOD-USDC", arcus_symbol: "HOOD-USD" }),
-  SPCX: cfg("SPCX/USD", "SPCX", "stock", "SPCX", 194, "SPCXUSDT", null, "SPCX-USD", 30000076, null, "SPCX_USDT_Perp", { extended_display_symbol: "SPCX/USD", ondo_symbol: "SPCX-USD.P", pacifica_symbol: "SPCX", risex_market_id: 22, txflow_symbol: "SPCX-USDC", arcus_symbol: "SPCX-USD", bullet_symbol: "SPCX-USD" }),
+  SPCX: cfg("SPCX/USD", "SPCX", "stock", "SPCX", 194, "SPCXUSDT", null, "SPCX-USD", 30000076, null, "SPCX_USDT_Perp", { extended_display_symbol: "SPCX/USD", ondo_symbol: "SPCX-USD.P", pacifica_symbol: "SPCX", risex_market_id: 22, txflow_symbol: "SPCX-USDC", arcus_symbol: "SPCX-USD", bullet_symbol: "SPCX-USD", jupiter_symbol: "SPCX" }),
   AMD: cfg("AMD/USD", "AMD", "stock", "AMD", 138, "AMDUSDT", "AMDUSD", "AMD_24_5-USD", 30000021, null, "AMD_USDT_Perp", { ondo_symbol: "AMD-USD.P", txflow_symbol: "AMD-USDC", arcus_symbol: "AMD-USD" }),
   INTC: cfg("INTC/USD", "INTC", "stock", "INTC", 137, "INTCUSDT", "INTCUSD", "INTC_24_5-USD", 30000032, null, "INTC_USDT_Perp", { ondo_symbol: "INTC-USD.P", risex_market_id: 28, txflow_symbol: "INTC-USDC", arcus_symbol: "INTC-USD" }),
   MU: cfg("MU/USD", "MU", "stock", "MU", 164, "MUUSDT", "MUUSD", "MU_24_5-USD", 30000035, null, "MU_USDT_Perp", { ondo_symbol: "MU-USD.P", pacifica_symbol: "MU", risex_market_id: 25, txflow_symbol: "MU-USDC", arcus_symbol: "MU-USD", bullet_symbol: "MU-USD" }),
-  SNDK: cfg("SNDK/USD", "SNDK", "stock", "SNDK", 139, "SNDKUSDT", "SNDKUSD", "SNDK_24_5-USD", 30000034, null, "SNDK_USDT_Perp", { ondo_symbol: "SNDK-USD.P", pacifica_symbol: "SNDK", risex_market_id: 21, txflow_symbol: "SNDK-USDC", arcus_symbol: "SNDK-USD", bullet_symbol: "SNDK-USD" }),
+  SNDK: cfg("SNDK/USD", "SNDK", "stock", "SNDK", 139, "SNDKUSDT", "SNDKUSD", "SNDK_24_5-USD", 30000034, null, "SNDK_USDT_Perp", { ondo_symbol: "SNDK-USD.P", pacifica_symbol: "SNDK", risex_market_id: 21, txflow_symbol: "SNDK-USDC", arcus_symbol: "SNDK-USD", bullet_symbol: "SNDK-USD", jupiter_symbol: "SNDK" }),
   CBRS: cfg("CBRS/USD", "CBRS", "stock", "CBRS", 175, "CBRSUSDT", null, "CBRS_24_5-USD", 30000078, null, "CBRS_USDT_Perp", { ondo_symbol: "CBRS-USD.P", txflow_symbol: "CBRS-USDC" }),
   EWY: cfg("EWY/USD", "EWY", "stock", "EWY", 166, "EWYUSDT", null, "EWY_24_5-USD", 30000018, null, "EWY_USDT_Perp", { ondo_symbol: "EWY-USD.P", txflow_symbol: "EWY-USDC" }),
   BABA: cfg("BABA/USD", "BABA", "stock", "BABA", 177, "BABAUSDT", null, "BABA_24_5-USD", null, null, "BABA_USDT_Perp", { ondo_symbol: "BABA-USD.P", arcus_symbol: "BABA-USD" }),
@@ -129,7 +132,7 @@ export const ASSETS: Record<string, AssetConfig> = {
   AVGO: cfg("AVGO/USD", "AVGO", "stock", "AVGO", 210, "AVGOUSDT", "AVGOUSD", "AVGO-USD", 30000024, null, "AVGO_USDT_Perp", { ondo_symbol: "AVGO-USD.P", txflow_symbol: "AVGO-USDC" }),
   NFLX: cfg("NFLX/USD", "NFLX", "stock", "NFLX", null, "NFLXUSDT", "NFLXUSD", null, null, null, "NFLX_USDT_Perp", { ondo_symbol: "NFLX-USD.P" }),
   CRWV: cfg("CRWV/USD", "CRWV", "stock", "CRWV", 167, "CRWVUSDT", null, "CRWV-USD", 30000031, null, "CRWV_USDT_Perp", { ondo_symbol: "CRWV-USD.P", risex_market_id: 45, txflow_symbol: "CRWV-USDC", arcus_symbol: "CRWV-USD" }),
-  SKHY: cfg("SKHY/USD", "SKHY", "stock", "SKHY", 216, "SKHYUSDT", "SKHYUSD", "SKHY-USD", 30000087, null, "SKHY_USDT_Perp", { ondo_symbol: "SKHY-USD.P", arcus_symbol: "SKHY-USD", bullet_symbol: "SKHYNIX-USD" }),
+  SKHY: cfg("SKHY/USD", "SKHY", "stock", "SKHY", 216, "SKHYUSDT", "SKHYUSD", "SKHY-USD", 30000087, null, "SKHY_USDT_Perp", { ondo_symbol: "SKHY-USD.P", arcus_symbol: "SKHY-USD", bullet_symbol: "SKHYNIX-USD", jupiter_symbol: "SKHYNIX" }),
 
   LLY: cfg("LLY/USD", "LLY", "stock", "LLY", null, "LLYUSDT", "LLYUSD", null, null, null, "LLY_USDT_Perp"),
   BE: cfg("BE/USD", "BE", "stock", "BE", null, "BEUSDT", null, "BE-USD", null, null, "BE_USDT_Perp", { arcus_symbol: "BE-USD" }),
@@ -192,6 +195,7 @@ export const ASSETS: Record<string, AssetConfig> = {
   GRAB: cfg("GRAB/USD", "GRAB", "stock", null, null, null, null, null, null),
   ASTS: cfg("ASTS/USD", "ASTS", "stock", null, null, "ASTSUSDT", null, "ASTS-USD", null, null, "ASTS_USDT_Perp", { txflow_symbol: "ASTS-USDC" }),
   BOT: cfg("BOT/USD", "BOT", "stock", "BOT", 185, null, null, null, null, null, null, { arcus_symbol: "BOT-USD" }),
+  ANT: cfg("ANT/USD", "ANT", "stock", "ANT", 10902, "ANTUSDT", null, null, 30000197, null, "ANTHROPIC_USDT_Perp", { ondo_symbol: "ANT-USD.P", pacifica_symbol: "ANT", txflow_symbol: "ANT-USDC", bullet_symbol: "ANT-USD", jupiter_symbol: "ANT" }),
 
   // Korean equities (/KRW on Veranta)
   SAMSUNGKRW: cfg("005930/KRW Samsung Electronics", "SAMSUNGKRW", "stock", null, null, null, null, null, null),

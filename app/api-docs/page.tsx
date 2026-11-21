@@ -261,6 +261,7 @@ curl "${baseUrl}/api/compare/XAU?size=100000&direction=long"`}
                 { name: "txflow", type: "object | null", description: "TxFlow exchange result — commodities, forex, indices, and US equities" },
                 { name: "arcus", type: "object | null", description: "Arcus exchange result — commodity ETFs, index ETFs, and US equities" },
                 { name: "bullet", type: "object | null", description: "Bullet exchange result — commodities, indices, and US/KR equities" },
+                { name: "jupiter", type: "object | null", description: "Jupiter exchange result — pre-IPO and semiconductor equities (SPCX, ANT, SKHYNIX, SNDK)" },
               ]} />
             </Section>
 

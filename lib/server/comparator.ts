@@ -14,6 +14,7 @@ import { RISExAPI } from "./exchanges/risex";
 import { TxFlowAPI } from "./exchanges/txflow";
 import { ArcusAPI } from "./exchanges/arcus";
 import { BulletAPI } from "./exchanges/bullet";
+import { JupiterAPI } from "./exchanges/jupiter";
 import { BinanceAPI } from "./exchanges/binance";
 import { BybitAPI } from "./exchanges/bybit";
 import { BitgetAPI } from "./exchanges/bitget";
@@ -43,6 +44,7 @@ const ALL_VENUES = [
   "txflow",
   "arcus",
   "bullet",
+  "jupiter",
   "binance",
   "bybit",
   "bitget",
@@ -61,6 +63,7 @@ const MAKER_SLIP_VENUES = [
   "txflow",
   "arcus",
   "bullet",
+  "jupiter",
   "binance",
   "bybit",
   "bitget",
@@ -80,6 +83,7 @@ const DIRECTION_SLIP_VENUES = [
   "txflow",
   "arcus",
   "bullet",
+  "jupiter",
   "binance",
   "bybit",
   "bitget",
@@ -102,6 +106,7 @@ export class FeeComparator {
   public txflow = new TxFlowAPI();
   public arcus = new ArcusAPI();
   public bullet = new BulletAPI();
+  public jupiter = new JupiterAPI();
   public binance = new BinanceAPI();
   public bybit = new BybitAPI();
   public bitget = new BitgetAPI();
@@ -136,6 +141,7 @@ export class FeeComparator {
       txflow: null,
       arcus: null,
       bullet: null,
+      jupiter: null,
       binance: null,
       bybit: null,
       bitget: null,
@@ -158,6 +164,7 @@ export class FeeComparator {
         txflow: config.txflow_symbol ?? null,
         arcus: config.arcus_symbol ?? ArcusAPI.SYMBOLS[keyUp] ?? null,
         bullet: config.bullet_symbol ?? BulletAPI.SYMBOLS[keyUp] ?? null,
+        jupiter: config.jupiter_symbol ?? JupiterAPI.SYMBOLS[keyUp] ?? null,
         binance: BinanceAPI.SYMBOLS[keyUp] ?? null,
         bybit: BybitAPI.SYMBOLS[keyUp] ?? null,
         bitget: BitgetAPI.SYMBOLS[keyUp] ?? null,
@@ -463,6 +470,23 @@ export class FeeComparator {
     }
   }
 
+  private async fetchJupiter(
+    config: AssetConfig,
+    assetKey: string,
+    orderSizeUsd: number
+  ): Promise<[string, any, any]> {
+    const sym =
+      config.jupiter_symbol ?? JupiterAPI.SYMBOLS[assetKey.toUpperCase()];
+    if (!sym) return ["jupiter", null, null];
+    try {
+      const r = await this.jupiter.getOptimalExecution(sym, orderSizeUsd);
+      if (r) r.symbol = r.symbol || sym;
+      return ["jupiter", r, null];
+    } catch {
+      return ["jupiter", null, null];
+    }
+  }
+
   private async fetchBinance(
     assetKey: string,
     orderSizeUsd: number
@@ -554,6 +578,7 @@ export class FeeComparator {
       this.fetchTxflow(config, orderSizeUsd),
       this.fetchArcus(config, assetKey, orderSizeUsd),
       this.fetchBullet(config, assetKey, orderSizeUsd),
+      this.fetchJupiter(config, assetKey, orderSizeUsd),
       this.fetchBinance(assetKey, orderSizeUsd),
       this.fetchBybit(assetKey, orderSizeUsd),
       this.fetchBitget(assetKey, orderSizeUsd),
@@ -583,11 +608,12 @@ export class FeeComparator {
     const keyUp = config.symbol_key.toUpperCase();
     const arcSym = config.arcus_symbol ?? ArcusAPI.SYMBOLS[keyUp];
     const bulSym = config.bullet_symbol ?? BulletAPI.SYMBOLS[keyUp];
+    const jupSym = config.jupiter_symbol ?? JupiterAPI.SYMBOLS[keyUp];
     const binSym = BinanceAPI.SYMBOLS[keyUp];
     const bybSym = BybitAPI.SYMBOLS[keyUp];
     const bgtSym = BitgetAPI.SYMBOLS[keyUp];
 
-    const [hl, lt, as, ex, ed, gr, on, pa, rx, tf, ar, bu, bn, by, bg] =
+    const [hl, lt, as, ex, ed, gr, on, pa, rx, tf, ar, bu, jp, bn, by, bg] =
       await Promise.all([
         config.hyperliquid_symbol
           ? this.hyperliquid.getFees(config.hyperliquid_symbol)
@@ -625,6 +651,9 @@ export class FeeComparator {
         bulSym
           ? this.bullet.getFees(bulSym)
           : Promise.resolve<[number | null, number | null]>([null, null]),
+        jupSym
+          ? this.jupiter.getFees(jupSym)
+          : Promise.resolve<[number | null, number | null]>([null, null]),
         binSym
           ? this.binance.getFees(binSym)
           : Promise.resolve<[number | null, number | null]>([null, null]),
@@ -649,6 +678,7 @@ export class FeeComparator {
       txflow: tf,
       arcus: ar,
       bullet: bu,
+      jupiter: jp,
       binance: bn,
       bybit: by,
       bitget: bg,

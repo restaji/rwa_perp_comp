@@ -43,6 +43,7 @@ export class BulletAPI {
     MU: "MU-USD",
     SNDK: "SNDK-USD",
     SKHY: "SKHYNIX-USD",
+    ANT: "ANT-USD",
   };
 
   public metaCache: Record<string, BulletMarketMeta> = {};

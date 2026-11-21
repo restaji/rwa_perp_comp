@@ -157,6 +157,7 @@ export const ASSETS: Asset[] = [
   { id: "GRAB", symbol: "GRAB/USD", name: "Grab",               category: "Equities" },
   { id: "ASTS", symbol: "ASTS/USD", name: "AST SpaceMobile",    category: "Equities" },
   { id: "BOT",  symbol: "BOT/USD",  name: "RoboStrategy",       category: "Equities" },
+  { id: "ANT",  symbol: "ANT/USD",  name: "Anthropic",          category: "Equities" },
   // Korea (/KRW on Veranta)
   { id: "SAMSUNGKRW",      symbol: "005930/KRW", name: "Samsung Electronics",        category: "Equities" },
   { id: "HYUNDAIKRW",      symbol: "005380/KRW", name: "Hyundai Motor",              category: "Equities" },

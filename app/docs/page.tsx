@@ -24,6 +24,7 @@ const NAV_SECTIONS = [
   { id: "txflow", label: "TxFlow", indent: true },
   { id: "arcus", label: "Arcus", indent: true },
   { id: "bullet", label: "Bullet", indent: true },
+  { id: "jupiter", label: "Jupiter", indent: true },
   { id: "comparison",    label: "Exchange Comparison" },
   { id: "assets",        label: "Supported Assets" },
   { id: "limitations",   label: "Limitations" },
@@ -205,7 +206,7 @@ export default function DocsPage() {
               <div className="grid sm:grid-cols-2 gap-4 my-6">
                 <ExchangeCard 
                   name="Order Book Exchanges" 
-                  exchanges={["Hyperliquid", "Lighter", "Aster", "Extended", "EdgeX", "GRVT", "Ondo", "Pacifica", "RISEx", "TxFlow", "Arcus", "Bullet"]}
+                  exchanges={["Hyperliquid", "Lighter", "Aster", "Extended", "EdgeX", "GRVT", "Ondo", "Pacifica", "RISEx", "TxFlow", "Arcus", "Bullet", "Jupiter"]}
                   description="Your order walks through available liquidity. Slippage depends on order book depth."
                 />
                 <ExchangeCard 
@@ -482,6 +483,17 @@ export default function DocsPage() {
               <ClobSlippageSection />
               <ClobFeeSection venue="Bullet" takerBps="0" makerBps="0" />
               <ThinBookNote venue="Bullet" />
+            </Section>
+
+            {/* Jupiter */}
+            <Section id="jupiter" title="Jupiter" badge="Order Book">
+              <p>
+                Jupiter Perps (Orderbook) offers Solana-based CLOB perpetual futures on pre-IPO and semiconductor equities (SPCX, ANT, SKHYNIX, SNDK) settled in USDC.
+              </p>
+
+              <ClobSlippageSection />
+              <ClobFeeSection venue="Jupiter" takerBps="3.5" makerBps="0.5" />
+              <ThinBookNote venue="Jupiter" />
             </Section>
 
             {/* Comparison Table */}

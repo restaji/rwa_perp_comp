@@ -117,6 +117,7 @@ export class VerantaAPI {
     GRAB: 182,
     ASTS: 183,
     BOT: 184,
+    ANT: 222,
     // Korean equities (/KRW)
     NAVERKRW: 185,
     HYUNDAISTEELKRW: 186,
