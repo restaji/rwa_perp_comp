@@ -25,6 +25,7 @@ const NAV_SECTIONS = [
   { id: "arcus", label: "Arcus", indent: true },
   { id: "bullet", label: "Bullet", indent: true },
   { id: "jupiter", label: "Jupiter", indent: true },
+  { id: "fomo", label: "fomo", indent: true },
   { id: "comparison",    label: "Exchange Comparison" },
   { id: "assets",        label: "Supported Assets" },
   { id: "limitations",   label: "Limitations" },
@@ -206,7 +207,7 @@ export default function DocsPage() {
               <div className="grid sm:grid-cols-2 gap-4 my-6">
                 <ExchangeCard 
                   name="Order Book Exchanges" 
-                  exchanges={["Hyperliquid", "Lighter", "Aster", "Extended", "EdgeX", "GRVT", "Ondo", "Pacifica", "RISEx", "TxFlow", "Arcus", "Bullet", "Jupiter"]}
+                  exchanges={["Hyperliquid", "Lighter", "Aster", "Extended", "EdgeX", "GRVT", "Ondo", "Pacifica", "RISEx", "TxFlow", "Arcus", "Bullet", "Jupiter", "fomo"]}
                   description="Your order walks through available liquidity. Slippage depends on order book depth."
                 />
                 <ExchangeCard 
@@ -494,6 +495,17 @@ export default function DocsPage() {
               <ClobSlippageSection />
               <ClobFeeSection venue="Jupiter" takerBps="3.5" makerBps="0.5" />
               <ThinBookNote venue="Jupiter" />
+            </Section>
+
+            {/* fomo */}
+            <Section id="fomo" title="fomo" badge="Order Book (Hyperliquid Builder)">
+              <p>
+                fomo routes perpetual orders directly to Hyperliquid and Trade[XYZ] (xyz:*), sharing the exact same L2 order book depth and slippage while adding a 0.05% (5 bps) builder fee per leg on top of Hyperliquid protocol fees.
+              </p>
+
+              <ClobSlippageSection />
+              <ClobFeeSection venue="fomo" takerBps="5.9" makerBps="5.3" />
+              <ThinBookNote venue="fomo" />
             </Section>
 
             {/* Comparison Table */}

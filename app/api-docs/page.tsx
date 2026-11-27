@@ -262,6 +262,7 @@ curl "${baseUrl}/api/compare/XAU?size=100000&direction=long"`}
                 { name: "arcus", type: "object | null", description: "Arcus exchange result — commodity ETFs, index ETFs, and US equities" },
                 { name: "bullet", type: "object | null", description: "Bullet exchange result — commodities, indices, and US/KR equities" },
                 { name: "jupiter", type: "object | null", description: "Jupiter exchange result — pre-IPO and semiconductor equities (SPCX, ANT, SKHYNIX, SNDK)" },
+                { name: "fomo", type: "object | null", description: "fomo exchange result — Hyperliquid Trade[XYZ] orderbook with +5 bps builder fee per leg" },
               ]} />
             </Section>
 

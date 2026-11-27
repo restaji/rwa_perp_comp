@@ -15,6 +15,7 @@ import { TxFlowAPI } from "./exchanges/txflow";
 import { ArcusAPI } from "./exchanges/arcus";
 import { BulletAPI } from "./exchanges/bullet";
 import { JupiterAPI } from "./exchanges/jupiter";
+import { FomoAPI, FOMO_BUILDER_FEE_BPS } from "./exchanges/fomo";
 import { BinanceAPI } from "./exchanges/binance";
 import { BybitAPI } from "./exchanges/bybit";
 import { BitgetAPI } from "./exchanges/bitget";
@@ -45,6 +46,7 @@ const ALL_VENUES = [
   "arcus",
   "bullet",
   "jupiter",
+  "fomo",
   "binance",
   "bybit",
   "bitget",
@@ -64,6 +66,7 @@ const MAKER_SLIP_VENUES = [
   "arcus",
   "bullet",
   "jupiter",
+  "fomo",
   "binance",
   "bybit",
   "bitget",
@@ -84,6 +87,7 @@ const DIRECTION_SLIP_VENUES = [
   "arcus",
   "bullet",
   "jupiter",
+  "fomo",
   "binance",
   "bybit",
   "bitget",
@@ -107,6 +111,7 @@ export class FeeComparator {
   public arcus = new ArcusAPI();
   public bullet = new BulletAPI();
   public jupiter = new JupiterAPI();
+  public fomo = new FomoAPI(this.hyperliquid);
   public binance = new BinanceAPI();
   public bybit = new BybitAPI();
   public bitget = new BitgetAPI();
@@ -142,6 +147,7 @@ export class FeeComparator {
       arcus: null,
       bullet: null,
       jupiter: null,
+      fomo: null,
       binance: null,
       bybit: null,
       bitget: null,
@@ -165,6 +171,9 @@ export class FeeComparator {
         arcus: config.arcus_symbol ?? ArcusAPI.SYMBOLS[keyUp] ?? null,
         bullet: config.bullet_symbol ?? BulletAPI.SYMBOLS[keyUp] ?? null,
         jupiter: config.jupiter_symbol ?? JupiterAPI.SYMBOLS[keyUp] ?? null,
+        fomo: FomoAPI.isSupportedSymbol(config.hyperliquid_symbol)
+          ? config.hyperliquid_symbol
+          : null,
         binance: BinanceAPI.SYMBOLS[keyUp] ?? null,
         bybit: BybitAPI.SYMBOLS[keyUp] ?? null,
         bitget: BitgetAPI.SYMBOLS[keyUp] ?? null,
@@ -487,6 +496,23 @@ export class FeeComparator {
     }
   }
 
+  private async fetchFomo(
+    config: AssetConfig,
+    hlPromise: Promise<[string, any, any]>
+  ): Promise<[string, any, any]> {
+    if (!FomoAPI.isSupportedSymbol(config.hyperliquid_symbol)) {
+      return ["fomo", null, null];
+    }
+    try {
+      const [, hlResult] = await hlPromise;
+      const r = this.fomo.fromHyperliquidExecution(hlResult);
+      const sym = r ? r.symbol || config.hyperliquid_symbol : null;
+      return ["fomo", r, sym];
+    } catch {
+      return ["fomo", null, null];
+    }
+  }
+
   private async fetchBinance(
     assetKey: string,
     orderSizeUsd: number
@@ -562,8 +588,10 @@ export class FeeComparator {
       null
     );
 
+    const hlPromise = this.fetchHyperliquid(config, orderSizeUsd);
+
     const results = await Promise.all([
-      this.fetchHyperliquid(config, orderSizeUsd),
+      hlPromise,
       this.fetchLighter(config, orderSizeUsd),
       this.fetchAster(config, orderSizeUsd),
       this.fetchVeranta(config, assetKey, orderSizeUsd, isLong),
@@ -579,6 +607,7 @@ export class FeeComparator {
       this.fetchArcus(config, assetKey, orderSizeUsd),
       this.fetchBullet(config, assetKey, orderSizeUsd),
       this.fetchJupiter(config, assetKey, orderSizeUsd),
+      this.fetchFomo(config, hlPromise),
       this.fetchBinance(assetKey, orderSizeUsd),
       this.fetchBybit(assetKey, orderSizeUsd),
       this.fetchBitget(assetKey, orderSizeUsd),
@@ -665,6 +694,13 @@ export class FeeComparator {
           : Promise.resolve<[number | null, number | null]>([null, null]),
       ]);
 
+    const fm: [number | null, number | null] =
+      FomoAPI.isSupportedSymbol(config.hyperliquid_symbol) &&
+      hl[0] !== null &&
+      hl[1] !== null
+        ? [hl[0] + FOMO_BUILDER_FEE_BPS, hl[1] + FOMO_BUILDER_FEE_BPS]
+        : [null, null];
+
     const pairs: Record<string, [number | null, number | null]> = {
       hyperliquid: hl,
       lighter: lt,
@@ -679,6 +715,7 @@ export class FeeComparator {
       arcus: ar,
       bullet: bu,
       jupiter: jp,
+      fomo: fm,
       binance: bn,
       bybit: by,
       bitget: bg,
@@ -805,5 +842,7 @@ const globalForComparator = globalThis as unknown as {
 };
 
 export const comparator =
-  globalForComparator.feeComparator ||
-  (globalForComparator.feeComparator = new FeeComparator());
+  globalForComparator.feeComparator &&
+  "fomo" in globalForComparator.feeComparator
+    ? globalForComparator.feeComparator
+    : (globalForComparator.feeComparator = new FeeComparator());

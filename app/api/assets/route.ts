@@ -4,6 +4,7 @@ import { VariationalAPI } from "@/lib/server/exchanges/variational";
 import { ArcusAPI } from "@/lib/server/exchanges/arcus";
 import { BulletAPI } from "@/lib/server/exchanges/bullet";
 import { JupiterAPI } from "@/lib/server/exchanges/jupiter";
+import { FomoAPI } from "@/lib/server/exchanges/fomo";
 import { BinanceAPI } from "@/lib/server/exchanges/binance";
 import { BybitAPI } from "@/lib/server/exchanges/bybit";
 import { BitgetAPI } from "@/lib/server/exchanges/bitget";
@@ -44,6 +45,7 @@ export async function GET() {
         arcus: Boolean(config.arcus_symbol) || keyUp in ArcusAPI.SYMBOLS,
         bullet: Boolean(config.bullet_symbol) || keyUp in BulletAPI.SYMBOLS,
         jupiter: Boolean(config.jupiter_symbol) || keyUp in JupiterAPI.SYMBOLS,
+        fomo: FomoAPI.isSupportedSymbol(config.hyperliquid_symbol),
         binance: keyUp in BinanceAPI.SYMBOLS,
         bybit: keyUp in BybitAPI.SYMBOLS,
         bitget: keyUp in BitgetAPI.SYMBOLS,

@@ -28,6 +28,7 @@ const EXCHANGE_META: Record<string, { name: string; logo: string; venueType: Ven
     arcus: { name: "Arcus", logo: "/logos/arcus.png", venueType: "dex" },
     bullet: { name: "Bullet", logo: "/logos/bullet.png", venueType: "dex" },
     jupiter: { name: "Jupiter", logo: "/logos/jupiter.png", venueType: "dex" },
+    fomo: { name: "fomo", logo: "/logos/fomo.png", venueType: "dex" },
     binance: { name: "Binance", logo: "/logos/binance.png", venueType: "cex" },
     bybit: { name: "Bybit", logo: "/logos/bybit.png", venueType: "cex" },
     bitget: { name: "Bitget", logo: "/logos/bitget.png", venueType: "cex" },
@@ -111,6 +112,7 @@ interface CompareAPIResponse {
     arcus?: ExchangeResult | null;
     bullet?: ExchangeResult | null;
     jupiter?: ExchangeResult | null;
+    fomo?: ExchangeResult | null;
     binance?: ExchangeResult | null;
     bybit?: ExchangeResult | null;
     bitget?: ExchangeResult | null;
